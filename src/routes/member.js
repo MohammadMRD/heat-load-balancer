@@ -47,7 +47,28 @@ async function addMember(req, res) {
 }
 
 async function deleteMember(req, res) {
-  res.send()
+  const { addr } = req.query
+  const servers = haproxy.backends[0].server
+  let changed = false
+
+  if (servers && typeof servers === 'string') {
+    delete haproxy.backends[0].server
+    changed = true
+  } else if (Array.isArray(servers) && servers.find(srv => !srv.includes(addr))) {
+    haproxy.backends[0].server = haproxy.backends[0].server.filter(serv => !serv.includes(addr))
+    changed = true
+  }
+
+  if (changed) {
+    haproxy.saveConfig(async (err) => {
+      if (err) throw err
+      await spawn('service', ['haproxy', 'restart'])
+      console.log(haproxy.backends[0].server)
+      res.send()
+    })
+  } else {
+    res.send()
+  }
 }
 
 module.exports = { getMemberRoutes }
