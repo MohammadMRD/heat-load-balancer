@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "nodemon .",
     "start": "cross-env NODE_ENV=production node .",
-    "prettier": "prettier --config .prettierrc.json --write src/"
+    "prettier": "prettier --config .prettierrc.json --write ."
   },
   "repository": {
     "type": "git",
