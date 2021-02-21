@@ -56,7 +56,7 @@ async function addMember(req, res) {
   if (!servers) {
     servers = newServer
     changed = true
-  } else if (typeof servers === 'string') {
+  } else if (typeof servers === 'string' && !servers.includes(addr)) {
     servers = [servers, newServer]
     changed = true
   } else if (Array.isArray(servers) && !servers.find(srv => !srv.includes(addr))) {

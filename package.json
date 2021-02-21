@@ -33,6 +33,7 @@
     "haproxy-config": "^1.1.1",
     "lodash": "^4.17.20",
     "loglevel": "^1.7.1",
+    "node-schedule": "^2.0.0",
     "uuid": "^8.3.2"
   },
   "devDependencies": {
